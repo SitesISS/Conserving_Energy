@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserving Energy Resources</title>
+<meta name="description" content="IGCSE Environmental Management 0680: a walk-through of strategies for managing energy resources, hydrogen and heat pumps, with check questions.">
+<style>
+:root{
+  --bg:#f4f7f7; --surface:#fff; --sunk:#eef3f3; --ink:#14262b; --muted:#56696e; --line:#d2dedc;
+  --accent:#1c6676; --accent-ink:#fff; --accent-soft:#e1eff2;
+  --good:#1f7449; --good-bg:#e5f4ea; --bad:#b1372e; --bad-bg:#fbebe9; --hint:#9a5b00; --hint-bg:#fdf3e1;
+  --heat:#d9482b; --cool:#2b6fb8; --brick:#b5654a; --block:#b9b4a9; --fillc:#f2c94c; --glass:#9cc7e6; --soil:#e2d3bd; --house:#c9d7db;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e191c; --surface:#152428; --sunk:#1b2e33; --ink:#e2eceb; --muted:#9bb0b2; --line:#2a3e42;
+  --accent:#5fb7c9; --accent-ink:#0e191c; --accent-soft:#1d3a41;
+  --good:#72d09d; --good-bg:#16352a; --bad:#f08d81; --bad-bg:#3a1f1c; --hint:#f0b45c; --hint-bg:#3a2c14;
+  --heat:#ff7a5c; --cool:#6cb0f0; --brick:#a35a43; --block:#6f6b63; --fillc:#c9a43a; --glass:#4f88b0; --soil:#4a3f31; --house:#3a4d52; } }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,5vw,34px);margin:4px 0 0;line-height:1.15} h2{font-size:22px;margin:0} h3{font-size:17px;margin:0} h4{margin:0 0 4px;font-size:15px}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.progress{display:flex;flex-direction:column;gap:6px}
+.pbar{height:8px;border-radius:4px;background:var(--sunk);border:1px solid var(--line);overflow:hidden} .pbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+#progtxt{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button .n{min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:var(--sunk);font-size:12px;font-weight:700;padding:0 5px}
+.chips button.done .n{background:var(--good-bg);color:var(--good)}
+.chips button[aria-current]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)} .chips button[aria-current] .n{background:var(--accent-ink);color:var(--accent)}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.notes{display:flex;flex-direction:column;gap:12px} .notes p{margin:0}
+ul.pts{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.bl{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:560px){.bl{grid-template-columns:1fr}}
+.bl>div{border-radius:8px;padding:10px 12px;font-size:15px} .bl p{margin:0}
+.ben{background:var(--good-bg)} .ben h4{color:var(--good)} .lim{background:var(--bad-bg)} .lim h4{color:var(--bad)}
+.examtip{background:var(--hint-bg);border-radius:8px;padding:10px 14px;font-size:15px} .examtip b{color:var(--hint)}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sunk)}
+.fig svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);text-align:center}
+.lbl{fill:var(--ink);font-family:var(--font);font-size:17px} .lbl.b{font-weight:700} .cap{fill:var(--muted);font-family:var(--mono);font-size:13px}
+@media(max-width:600px){ .fig svg .lbl{font-size:27px} .fig svg .cap{font-size:21px} }
+.brick{fill:var(--brick)} .block{fill:var(--block)} .fill{fill:var(--fillc)} .gapc{fill:var(--surface)} .glass{fill:var(--glass)} .air{fill:var(--surface);stroke:var(--line)}
+.soil{fill:var(--soil)} .house{fill:var(--house);stroke:var(--ink);stroke-width:2} .pumpbox{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.pipe{fill:none;stroke-width:6} .pipe.cold{stroke:var(--cool)} .pipe.warm{stroke:var(--heat)}
+.heat line,.heat path{fill:none;stroke:var(--heat);stroke-linecap:round;stroke-linejoin:round} .heat.thin line,.heat.thin path{stroke-width:3} .heat.thick line,.heat.thick path{stroke-width:7}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center}
+.chain>i{font-style:normal;align-self:center;color:var(--muted);font-size:20px;font-weight:700} .chain>i::before{content:"→"}
+.part{flex:1 1 120px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;text-align:center}
+.part span{color:var(--muted);font-size:13.5px}
+@media(max-width:700px){ .chain{flex-direction:column} .chain .part{flex:none} .chain>i::before{content:"↓"} }
+.routes{display:flex;flex-direction:column;gap:12px} .route{border-left:5px solid var(--line);padding-left:10px} .route.blue{border-color:var(--cool)} .route.green{border-color:var(--good)}
+.tblwrap{overflow-x:auto} table.st{border-collapse:collapse;width:100%;font-size:14.5px;color:var(--ink)}
+table.st th,table.st td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top} table.st thead th{color:var(--muted);font-size:13px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.stage.backup{background:var(--hint-bg);color:var(--hint)} .stage.retry{background:var(--bad-bg);color:var(--bad)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)} .trail b{font-weight:600;padding:2px 8px;border-radius:6px;background:var(--sunk)} .trail b.on{background:var(--accent);color:var(--accent-ink)} .trail b.done{background:var(--good-bg);color:var(--good)} .trail i{font-style:normal}
+.stem{margin:0;font-weight:600;font-size:18px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)} .opt:disabled{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.opt.right{border-color:var(--good);background:var(--good-bg)} .opt.wrong{border-color:var(--bad);background:var(--bad-bg)} .opt.dim{opacity:.55}
+.opt .mark{font-size:12px;font-weight:700;color:var(--muted)}
+.log{display:flex;flex-direction:column;gap:8px} .log:empty{display:none}
+.msg{border-radius:8px;padding:10px 14px;font-size:15.5px} .msg h3{font-size:15.5px;margin:0 0 2px} .msg p{margin:0}
+.msg.good{background:var(--good-bg)} .msg.good h3{color:var(--good)} .msg.bad{background:var(--bad-bg)} .msg.bad h3{color:var(--bad)} .msg.hint{background:var(--hint-bg)} .msg.hint h3{color:var(--hint)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center} .actions:empty{display:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:focus-visible,.opt:focus-visible,.chips button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.big{font-size:44px;font-weight:800;line-height:1} .big small{font-size:18px;font-weight:600;color:var(--muted)}
+ul.weak,ol.keys{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">IGCSE Environmental Management 0680 · Energy</div>
+    <h1>Conserving and managing energy resources</h1>
+    <p class="sub">Read each section, then answer the checks. Get one wrong and you will get two back-up questions, then a second try.</p>
+  </header>
+  <div class="progress"><div class="pbar"><i id="prog"></i></div><span id="progtxt"></span></div>
+  <nav class="chips" id="chips" aria-label="Sections"></nav>
+  <main id="main" style="display:flex;flex-direction:column;gap:16px"></main>
+</div>
+<script>
+/* ===== Content: conservation and management of energy resources (IGCSE 0680) ===== */
+/* Each check: correct answer listed first (shuffled on screen); w = feedback for each wrong option (by index); b = two back-up questions. */
+const C = (q, o, w, x, b, extra) => Object.assign({ q, o, a: 0, w: { 1: w[0], 2: w[1], 3: w[2] }, x, b }, extra || {});
+const B = (q, o, x) => ({ q, o, a: 0, x });
+
+const SECTIONS = [
+{ id: "s1", title: "Reducing consumption", teach: `
+<p>The simplest way to conserve energy resources is to <b>use less</b> electricity and fuel.</p>
+<ul class="pts">
+<li>Turn off lights and appliances when they are not in use.</li>
+<li>Walk, cycle or use public transport instead of driving.</li>
+</ul>
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Lower energy bills. Fewer greenhouse gas emissions. Costs nothing to start.</p></div>
+<div class="lim"><h4>Limitations</h4><p>Relies on people changing their behaviour, which is hard. Some people are not willing or able to cut their use.</p></div></div>
+<p class="examtip"><b>Exam tip:</b> always say <i>how</i> a strategy saves energy. "Public transport saves energy" scores less than "more people share one vehicle, so less fuel is used per person".</p>`,
+checks: [
+ C("Which action reduces energy consumption the most for a daily journey to school?",
+   ["Taking the bus with 40 other passengers", "Being driven alone in a large car", "Being driven in a car with the engine running while waiting", "Taking a taxi instead of the family car"],
+   ["One car carrying one person uses the most fuel per person.", "An engine left running burns fuel without moving anyone.", "A taxi is still a car carrying very few people."],
+   "Many people share one bus, so the fuel used per person is much lower.",
+   [B("Why does public transport use less fuel per person than cars?", ["Many people share one vehicle", "Buses have no engines", "Buses only run at night", "Buses use no fuel at all"], "One bus can carry dozens of people, so the fuel is shared between them."),
+    B("Which of these uses no fuel at all?", ["Cycling", "A motorbike", "A car", "A bus"], "Walking and cycling use no fuel.")]),
+ C("What is the main LIMITATION of reducing consumption as a strategy?",
+   ["It depends on people changing their behaviour", "It is far too expensive for most families to set up", "It increases greenhouse gas emissions", "It needs new power stations to be built"],
+   ["It costs very little: switching things off is free.", "Using less energy reduces emissions.", "Using less energy means less needs to be generated."],
+   "It is cheap and effective, but it only works if people actually change their habits, and many don't.",
+   [B("Turning off lights in empty rooms costs…", ["nothing", "a lot of money", "a new power station", "new wiring"], "It is free, which is a big benefit of this strategy."),
+    B("Which is a benefit of reducing consumption?", ["Lower energy bills", "Higher energy bills", "More fuel is burned", "More power stations"], "Using less energy saves money and cuts emissions.")])
+]},
+
+{ id: "s2", title: "Insulation", teach: `
+<p><b>Insulation</b> reduces the transfer of heat through walls, roofs, floors and windows.</p>
+<ul class="pts">
+<li>In cold weather it keeps warm air <b>inside</b>, so less heating is needed.</li>
+<li>In hot weather, as in Mauritius, it keeps heat <b>out</b>, so less air conditioning is needed.</li>
+<li><b>Cavity wall insulation:</b> the gap between the two layers of an outside wall is filled with insulating material (such as mineral wool, foam or polystyrene beads) that traps air.</li>
+<li><b>Double or triple glazing:</b> two or three panes of glass with air (or another gas) trapped between them. The trapped layer reduces heat transfer through the window.</li>
+</ul>
+{{FIG:wall}}
+{{FIG:glazing}}
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Less heating and cooling needed. Long-term savings on energy bills.</p></div>
+<div class="lim"><h4>Limitations</h4><p>High upfront cost, especially for older buildings. Fitting it can be disruptive.</p></div></div>`,
+checks: [
+ C("How does cavity wall insulation save energy?",
+   ["It reduces heat transfer through the walls", "It produces heat to warm the house", "It lets more sunlight into the rooms", "It makes the walls generate their own electricity for the house"],
+   ["Insulation doesn't produce heat. It slows down heat moving through the wall.", "Cavity insulation is inside the wall. It has nothing to do with sunlight.", "Insulation can't generate electricity."],
+   "The material in the cavity traps air, which reduces the transfer of heat through the wall, so less heating or cooling is needed.",
+   [B("What does the material in a filled cavity trap?", ["Air", "Water", "Electricity", "Sunlight"], "Trapped air is a poor conductor of heat, so it acts as an insulator."),
+    B("In the diagram, which wall loses more heat?", ["The wall with an empty cavity", "The wall with a filled cavity", "Both lose the same", "Neither loses any heat"], "The empty cavity lets more heat through.", )]),
+ C("Why does double glazing reduce heat transfer through a window?",
+   ["A layer of trapped air between the panes acts as an insulator", "The glass is twice as thick, so no heat at all can pass through", "The two panes reflect all of the heat straight back into the room", "The window is sealed so that it can never be opened"],
+   ["It reduces heat transfer but does not stop it completely. The trapped air layer is what matters.", "It is the trapped air, not reflection, that reduces heat transfer.", "Being sealed isn't the reason. The trapped air layer insulates."],
+   "The air (or gas) trapped between the panes is a poor conductor, so less heat is transferred through the window.",
+   [B("How many panes of glass does a double-glazed window have?", ["Two", "One", "Three", "Four"], "Double = two panes. Triple glazing has three."),
+    B("Air is a good or a poor conductor of heat?", ["Poor conductor", "Good conductor"], "Air is a poor conductor of heat, so trapped air is a good insulator.")]),
+ C("Mauritius has a hot climate. How does insulating a house there save energy?",
+   ["It keeps heat out, so less air conditioning is needed", "It keeps heat in, so much less heating is needed in the winter months", "It is useless in hot climates", "It makes the house produce its own electricity"],
+   ["That's how insulation helps in cold climates. In Mauritius the main saving is on cooling.", "Insulation works both ways: it slows heat moving in as well as out.", "Insulation doesn't generate electricity."],
+   "Insulation slows heat moving in from the hot outside, so air conditioners don't need to work as hard.",
+   [B("Insulation slows the transfer of heat…", ["in both directions", "only from inside to outside", "only from outside to inside", "only at night"], "It slows heat moving through the material either way."),
+    B("Which uses the most electricity in a hot climate?", ["Air conditioning", "Room heaters", "Electric blankets", "Snow ploughs"], "Cooling is the big energy use in hot countries.")])
+]},
+
+{ id: "s3", title: "Energy-efficient devices and vehicles", teach: `
+<ul class="pts">
+<li><b>Energy-efficient devices</b> do the same job using less energy: for example LED lights use far less electricity than old filament bulbs, and efficient fridges and washing machines use less power.</li>
+<li>Modern vehicles are more <b>fuel-efficient</b>: they travel further on each litre of petrol or diesel.</li>
+<li><b>Electric vehicles</b> (cars, scooters, buses) run on electricity instead of petrol or diesel. They produce <b>no exhaust emissions</b> while they are being driven.</li>
+</ul>
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Less electricity or fuel needed. Electric vehicles improve air quality in towns.</p></div>
+<div class="lim"><h4>Limitations</h4><p>Efficient appliances and electric vehicles cost more to buy. Charging points may be slow or hard to find.</p></div></div>
+<p class="examtip"><b>Think deeper:</b> an electric car is only as clean as the electricity that charges it. If that electricity comes from burning coal or oil, emissions still happen at the power station.</p>`,
+checks: [
+ C("Why do LED lights help to conserve energy?",
+   ["They give the same light using less electricity", "They are brighter, so fewer lights are needed", "They work without any electricity at all", "They last longer, so less energy is needed to make them"],
+   ["The main point is that each LED uses less electricity for the same light.", "LEDs still need electricity, just much less.", "Lasting longer is a bonus, but the main saving is the electricity used while they are on."],
+   "An energy-efficient device does the same job using less energy, so less electricity has to be generated.",
+   [B("An energy-efficient fridge…", ["keeps food cold using less electricity", "keeps food colder using more electricity", "needs no electricity", "only works at night"], "Efficient means doing the same job with less energy input."),
+    B("A fuel-efficient car travels…", ["further on each litre of fuel", "faster on each litre of fuel", "only on electricity", "without any fuel"], "More kilometres per litre means less fuel is used for the same journey.")]),
+ C("An electric car produces no exhaust emissions while it is driven. Why might it still cause carbon dioxide emissions?",
+   ["The electricity that charges it may come from burning fossil fuels", "Its battery releases carbon dioxide while it is driving", "Its tyres give off carbon dioxide on the road", "Electric motors burn a small amount of petrol"],
+   ["Batteries don't release CO₂ while they are used. The emissions can happen at the power station.", "Tyres don't produce CO₂.", "Electric motors burn no fuel at all."],
+   "Emissions move from the car's exhaust to the power station if that electricity comes from coal, oil or gas.",
+   [B("Electric vehicles are charged with…", ["electricity", "petrol", "diesel", "hydrogen gas"], "They store electricity in a battery."),
+    B("Burning coal in a power station releases…", ["carbon dioxide", "oxygen", "water only", "nothing"], "Burning fossil fuels releases CO₂.")])
+]},
+
+{ id: "s4", title: "Exploiting existing resources", teach: `
+<ul class="pts">
+<li>Using a country's <b>own local energy resources</b> (for example solar, wind or hydro-electric power where conditions are suitable) reduces dependence on <b>imported</b> fuel. This improves <b>energy security</b>.</li>
+<li>Improving old <b>power stations</b> makes them more efficient, so less fuel is needed for the same electricity.</li>
+<li>Upgrading <b>electricity grids</b> reduces energy lost as electricity is transmitted.</li>
+</ul>
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Better energy security. Less energy wasted by old power stations and grids.</p></div>
+<div class="lim"><h4>Limitations</h4><p>If the local resource is a fossil fuel, using more of it increases emissions. Upgrading infrastructure is costly and slow.</p></div></div>`,
+checks: [
+ C("Mauritius imports most of its coal and oil. How would building more solar farms improve its energy security?",
+   ["It would rely less on fuel imported from other countries", "It would be able to export its own coal to other countries instead", "It would stop needing any electricity at night", "It would make imported oil much cheaper to buy"],
+   ["Mauritius has no coal to export. Solar reduces the need to import.", "Solar panels don't work at night, so other sources (or storage) are still needed.", "Solar doesn't change the price of oil on world markets."],
+   "Energy security means a reliable supply that you control. Using local sunlight means less depends on imports that could be disrupted.",
+   [B("'Energy security' means…", ["having a reliable supply of energy", "locking power stations at night", "using only nuclear power", "selling all of your energy"], "A secure supply is reliable and not easily disrupted."),
+    B("Which is a local energy resource for Mauritius?", ["Sunlight", "Coal mined in Mauritius", "North Sea oil", "Siberian gas"], "Mauritius has plenty of sunshine but no coal, oil or gas of its own.")]),
+ C("How does upgrading an electricity grid conserve energy?",
+   ["Less energy is lost as electricity travels to users", "Power stations no longer need any fuel", "People use their appliances less often", "Electricity can be stored inside the new cables until it is needed"],
+   ["Power stations still need fuel (or wind, sun, etc.).", "An upgraded grid doesn't change how people behave.", "Cables carry electricity; they don't store it."],
+   "Old cables and equipment waste energy as heat. Upgrading them reduces these transmission losses.",
+   [B("When electricity travels through cables, some energy is lost as…", ["heat", "light", "sound only", "water"], "Cables warm up as current flows, wasting some energy."),
+    B("Making a power station more efficient means…", ["more electricity from the same fuel", "less electricity from more fuel", "it needs no fuel", "it closes down"], "Higher efficiency = more useful output for each unit of fuel.")])
+]},
+
+{ id: "s5", title: "Education and transport policies", teach: `
+<ul class="pts">
+<li><b>Education</b>: schools, governments and public campaigns explain why saving energy matters and how to do it, aiming for <b>long-term behaviour change</b>.</li>
+<li><b>Transport policies</b>: governments improve public transport, build cycle lanes and pedestrian zones, charge drivers to enter busy city centres (congestion charges), and encourage electric vehicles with subsidies and charging points.</li>
+</ul>
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Education is cheap and reaches many people. Transport policies cut car use, fuel use and emissions.</p></div>
+<div class="lim"><h4>Limitations</h4><p>Not everyone listens or changes. Better public transport needs big investment, and congestion charges can be unpopular.</p></div></div>
+<p class="examtip"><b>Exam tip:</b> many students forget <b>behaviour change</b>. Mentioning education shows you know conservation isn't only about new technology.</p>`,
+checks: [
+ C("A city introduces a congestion charge for driving into its centre. How does this conserve energy?",
+   ["It discourages driving, so less fuel is used", "It makes car engines more fuel-efficient", "It pays for new oil to be discovered", "It forces all of the cars in the city to become electric"],
+   ["The charge doesn't change the engines; it changes how people travel.", "The money isn't used for oil exploration.", "It encourages people to change how they travel, but doesn't force cars to be electric."],
+   "Paying to drive puts people off, so more use public transport, walk or cycle, and less fuel is burned.",
+   [B("A congestion charge is…", ["a fee for driving into a busy area", "a free bus pass", "a tax on electricity", "a fine for cycling"], "Drivers pay to enter a busy city centre at busy times."),
+    B("Which policy encourages people to cycle?", ["Building safe cycle lanes", "Building more car parks", "Making petrol cheaper", "Closing bus routes"], "Safe cycle lanes make cycling an easier choice.")]),
+ C("What is the main limitation of education campaigns about saving energy?",
+   ["Not everyone listens or changes what they do", "They are far too expensive to run", "They increase energy demand", "They only work in countries with cold winters and long nights"],
+   ["Education is one of the cheapest strategies.", "Education aims to reduce demand.", "Saving energy matters everywhere."],
+   "Education is cheap and can reach many people, but it only works if people act on it. On its own, it may not be enough without supporting policies.",
+   [B("Education campaigns aim to change people's…", ["behaviour", "appliances", "power stations", "weather"], "The goal is long-term behaviour change."),
+    B("Which is a benefit of education campaigns?", ["They are cheap and reach many people", "They guarantee everyone changes", "They build new power stations", "They need no planning"], "Low cost and wide reach are the main benefits.")]),
+ C("Which pair is a correct benefit and limitation of improving public transport?",
+   ["Benefit: less car use. Limitation: needs high investment.", "Benefit: needs high investment. Limitation: less car use.", "Benefit: more fuel used. Limitation: fewer buses.", "Benefit: unpopular. Limitation: cheap."],
+   ["They are the wrong way round: high cost is a limitation and less car use is a benefit.", "More fuel use would not be a benefit.", "Being unpopular is a limitation, and being cheap would be a benefit."],
+   "Better public transport reduces car use and fuel use, but building it costs a lot.",
+   [B("A benefit is…", ["an advantage", "a disadvantage", "a cost", "a problem"], "Benefits are the good results."),
+    B("A limitation is…", ["a disadvantage or problem", "an advantage", "a reward", "a solution"], "Limitations are the drawbacks.")])
+]},
+
+{ id: "s6", title: "Battery storage", teach: `
+<p><b>Battery storage systems</b> store electricity so it can be used later.</p>
+{{FIG:storage}}
+<ul class="pts">
+<li>Wind and solar power are <b>intermittent</b>: they don't always generate when electricity is needed. Batteries store the extra and release it later, balancing supply and demand.</li>
+<li>Stored energy can be used during <b>power cuts</b> or at times of <b>peak demand</b>, reducing pressure on the grid.</li>
+</ul>
+<div class="bl"><div class="ben"><h4>Benefits</h4><p>Makes wind and solar more reliable. Supports the switch to cleaner energy.</p></div>
+<div class="lim"><h4>Limitations</h4><p>Expensive and needs rare minerals. Batteries wear out and create waste when replaced.</p></div></div>`,
+checks: [
+ C("Why are batteries especially useful alongside solar and wind power?",
+   ["Sun and wind are intermittent, so stored energy fills the gaps", "Solar panels can only work when connected to a battery", "Batteries make the wind blow more strongly", "Batteries turn sunlight directly into heat"],
+   ["Solar panels can feed the grid directly; batteries store the extra for later.", "Batteries can't change the weather.", "Batteries store electricity; they don't convert sunlight."],
+   "Solar and wind don't generate all the time. Batteries store spare electricity on sunny or windy days and release it when it's needed.",
+   [B("'Intermittent' means…", ["not available all the time", "always available", "very cheap", "very dangerous"], "Solar stops at night and wind stops in calm weather."),
+    B("When does a solar panel generate no electricity?", ["At night", "At midday", "In summer", "On a sunny morning"], "No sunlight, no solar electricity.")]),
+ C("Which is a LIMITATION of large battery storage systems?",
+   ["They need rare minerals and wear out over time", "They make solar power less reliable", "They increase the risk of power cuts", "They cannot be used when demand for electricity is at its peak"],
+   ["They make solar more reliable, which is a benefit.", "They help during power cuts, which is a benefit.", "They are especially useful at peak demand."],
+   "Batteries are expensive, need rare minerals, degrade over time and create waste when replaced.",
+   [B("What happens to batteries over many years?", ["They hold less charge and wear out", "They hold more and more charge", "They turn into solar panels", "They never change"], "Batteries degrade and eventually need replacing."),
+    B("Which is a benefit of battery storage?", ["Electricity is available during power cuts", "Batteries are cheap and last for ever", "Batteries need no minerals", "Batteries create no waste"], "Stored electricity can keep things running when the grid fails.")])
+]},
+
+{ id: "s7", title: "Hydrogen fuel", teach: `
+<p><b>Hydrogen</b> burns easily and releases a lot of energy. When it burns it produces <b>water vapour, not carbon dioxide</b>, so it can be a low-carbon fuel for vehicles, heating or generating electricity.</p>
+<p>Hydrogen has to be made first. There are two main ways:</p>
+{{FIG:hydrogen}}
+<ul class="pts">
+<li><b>Blue hydrogen</b> is made from natural gas by <b>steam methane reforming</b>. Carbon dioxide is also made, so it is captured and stored underground (<b>carbon capture and storage, CCS</b>).</li>
+<li><b>Green hydrogen</b> is made by <b>electrolysis</b>: electricity from solar, wind or hydro-electric power splits water into hydrogen and oxygen. No carbon emissions are produced.</li>
+<li>Hydrogen can be stored and used when needed, helping to balance renewable energy supply.</li>
+</ul>`,
+checks: [
+ C("Why can hydrogen be called a low-carbon fuel?",
+   ["Burning it produces water vapour, not carbon dioxide", "It is made only from coal and oil", "It produces no energy when burned", "It is found in large underground reserves"],
+   ["Green hydrogen uses water and renewable electricity. Burning hydrogen gives no CO₂.", "Hydrogen releases a lot of energy when burned.", "Hydrogen has to be manufactured."],
+   "Hydrogen contains no carbon, so burning it produces only water vapour.",
+   [B("Hydrogen + oxygen → ?", ["water", "carbon dioxide", "methane", "coal"], "Hydrogen burns with oxygen to form water."),
+    B("Which gas is a greenhouse gas released by burning fossil fuels?", ["Carbon dioxide", "Hydrogen", "Oxygen", "Nitrogen"], "CO₂ is the main greenhouse gas from fossil fuels.")]),
+ C("What is the difference between blue and green hydrogen?",
+   ["Blue is made from natural gas; green uses renewable electricity", "Blue is made using wind power; green is made from coal", "Blue produces no carbon dioxide; green produces lots of carbon dioxide", "Blue is a liquid; green is a solid"],
+   ["It's the other way round: blue uses natural gas, green uses renewable electricity.", "Blue hydrogen produces CO₂ that must be captured; green produces none.", "The colours describe how it's made, not its state."],
+   "Blue hydrogen comes from natural gas (with the CO₂ captured). Green hydrogen comes from splitting water using renewable electricity.",
+   [B("Steam methane reforming uses which fuel?", ["Natural gas", "Coal", "Wood", "Uranium"], "Methane is the main gas in natural gas."),
+    B("Green hydrogen is made using electricity from…", ["solar, wind or hydro power", "coal power stations", "burning natural gas", "nuclear waste"], "Green = renewable electricity.")]),
+ C("What is electrolysis, in green hydrogen production?",
+   ["Using electricity to split water into hydrogen and oxygen", "Burning hydrogen to make electricity", "Capturing carbon dioxide and storing it underground", "Reacting natural gas with steam"],
+   ["That is using hydrogen as a fuel, not making it.", "That is carbon capture and storage (CCS), used with blue hydrogen.", "That is steam methane reforming, used for blue hydrogen."],
+   "Electrolysis passes electricity through water, splitting it into hydrogen and oxygen.",
+   [B("What does CCS stand for?", ["Carbon capture and storage", "Cheap clean solar", "Coal combustion system", "Cooling and cleaning steam"], "CCS captures CO₂ and stores it underground."),
+    B("Which hydrogen needs CCS?", ["Blue hydrogen", "Green hydrogen"], "Blue hydrogen makes CO₂ from natural gas, so it must be captured.")])
+]},
+
+{ id: "s8", title: "Heat pumps", teach: `
+<p>Heat pumps <b>transfer heat</b> from the ground or the air into a building. They <b>move</b> heat rather than create it, so they use much less energy than an electric heater.</p>
+{{FIG:gshp}}
+<ul class="pts">
+<li><b>Ground source heat pump:</b> pipes are buried underground, where the temperature stays fairly constant. A liquid (water mixed with antifreeze) flows through them and absorbs heat from the ground. The pump transfers this heat into the building's heating system.</li>
+<li><b>Air source heat pump:</b> a fan draws in outside air. A refrigerant absorbs heat from the air, and a compressor squeezes the refrigerant, raising its temperature. The heat is then transferred indoors to radiators, underfloor heating or hot water.</li>
+</ul>
+{{FIG:ashp}}
+<ul class="pts">
+<li>Air source pumps are easier to install (they stay above ground), and work best in mild climates. Ground source pumps need outdoor space for the pipes.</li>
+</ul>
+<p class="examtip"><b>Exam tip:</b> always use the phrase <b>"transfer of heat"</b> for heat pumps. Examiners look for it.</p>`,
+checks: [
+ C("Which phrase best describes how a heat pump works?",
+   ["It transfers heat from the ground or air into a building", "It burns gas to create heat inside the building", "It makes new heat from nothing, using only electricity from the grid", "It stores sunlight in underground batteries"],
+   ["Heat pumps don't burn fuel.", "They use some electricity, but they move existing heat rather than create it.", "They don't store sunlight."],
+   "Heat pumps transfer heat that is already in the ground or air into the building.",
+   [B("A heat pump moves heat from…", ["outside to inside the building", "inside to outside only", "the sun to a battery", "a gas pipe to the boiler"], "For heating, it moves heat from outside into the building."),
+    B("Which key phrase should you use for heat pumps in an exam?", ["Transfer of heat", "Creation of heat", "Burning of fuel", "Storage of light"], "Examiners look for 'transfer of heat'.")]),
+ C("In a ground source heat pump, what absorbs heat from the ground?",
+   ["A liquid flowing through buried pipes", "A fan on the roof of the house", "Solar panels buried under the garden lawn", "The walls of the building"],
+   ["A fan is part of an AIR source heat pump.", "Solar panels need sunlight, so they aren't buried.", "The walls don't take heat from the ground."],
+   "Water mixed with antifreeze flows through underground pipes and absorbs heat from the ground.",
+   [B("Why is antifreeze added to the liquid?", ["To stop it freezing in the pipes", "To make it burn", "To make it heavier", "To colour it"], "Antifreeze lowers the freezing point."),
+    B("Underground, the temperature is…", ["fairly constant", "very changeable", "always below freezing", "hotter than the sun"], "The ground stays at a similar temperature all year.")]),
+ C("In an air source heat pump, what does the compressor do?",
+   ["Squeezes the refrigerant to raise its temperature", "Pulls water up from pipes buried deep underground", "Burns the outside air to release heat", "Stores electricity for use at night"],
+   ["There are no underground pipes in an air source system.", "Nothing is burned in a heat pump.", "That's what a battery does."],
+   "Compressing the refrigerant raises its temperature, so its heat can be transferred indoors.",
+   [B("What draws outside air into an air source heat pump?", ["A fan", "A pipe underground", "A battery", "A chimney"], "A fan pulls air over the unit."),
+    B("Why are air source heat pumps easier to install?", ["They stay above ground", "They need deep holes", "They use no electricity", "They need no pipes inside"], "No digging is needed.")])
+]},
+
+{ id: "s9", title: "Weighing up the strategies", teach: `
+<p>Exam questions often ask you to <b>evaluate</b>: weigh up benefits against limitations.</p>
+{{FIG:compare}}
+<p class="examtip"><b>Exam tips:</b> balance practicality and impact. Reducing consumption is <i>cheap but relies on behaviour</i>; new resources are <i>effective but expensive</i>. Strategies also work best <b>together</b>: for example, efficient devices save more in a well-insulated home with careful users.</p>`,
+checks: [
+ C("Which strategy is cheap but depends most on people changing their behaviour?",
+   ["Education about energy conservation", "Developing green hydrogen", "Installing ground source heat pumps", "Building large battery storage"],
+   ["Developing new resources needs large investment and years of research.", "Heat pumps have a high installation cost.", "Batteries are expensive and need rare minerals."],
+   "Education is low-cost and reaches many people, but only works if people act on it.",
+   [B("Which strategy needs the most money and research?", ["Developing new energy resources", "Turning off lights", "Walking to school", "Education posters"], "New technologies need large investment."),
+    B("Which strategy relies on behaviour change?", ["Reducing consumption", "Upgrading the grid", "Building a power station", "Laying new cables"], "People have to choose to use less.")]),
+ C("A student writes: 'Insulation saves energy.' How could they improve this answer?",
+   ["Explain that it reduces heat transfer, so less heating or cooling is needed", "Add that insulation is usually yellow or pink", "Say that insulation is a renewable energy resource", "Write the word 'energy' several more times"],
+   ["The colour is irrelevant. Examiners want to know how energy use is reduced.", "Insulation isn't an energy resource; it reduces demand.", "Repeating words doesn't add explanation."],
+   "Always link a strategy to how it reduces energy use: insulation reduces heat transfer, so heating and air conditioning are needed less.",
+   [B("Examiners reward answers that explain…", ["how a strategy reduces energy use", "what colour it is", "who invented it", "how long the word is"], "Link the strategy to how it cuts energy use."),
+    B("Insulation reduces energy use by…", ["reducing heat transfer", "producing electricity", "burning fuel", "storing sunlight"], "Less heat transfer means less heating or cooling.")]),
+ C("Why might a government use several strategies together, rather than just one?",
+   ["Each strategy has limitations, so combining them saves more energy", "Using only one strategy at a time is against the law in most countries", "Strategies only work if all are used on the same day", "Combining strategies always costs nothing"],
+   ["There is no law like that. Combining is simply more effective.", "Strategies can be introduced at different times.", "Some strategies are expensive whichever way they are combined."],
+   "No single strategy is perfect. For example, education plus better public transport plus efficient devices saves more than any one alone.",
+   [B("Efficient devices save the most energy when…", ["combined with insulation and careful use", "left switched on all day", "used in an uninsulated house", "used only in winter"], "Strategies support each other."),
+    B("Which is true of every strategy?", ["It has benefits and limitations", "It has only benefits", "It has only limitations", "It costs nothing"], "That's why you weigh them up in an evaluation.")])
+]}
+];
+
+const SUMMARY = [
+ "Reducing consumption is cheap and cuts bills and emissions, but relies on behaviour change.",
+ "Insulation (cavity walls, double or triple glazing) reduces heat transfer, so less heating or air conditioning is needed. It costs a lot to install.",
+ "Energy-efficient devices and vehicles do the same job with less energy. Electric vehicles have no exhaust emissions, but are only as clean as their electricity.",
+ "Using local resources improves energy security; upgrading power stations and grids reduces waste.",
+ "Education aims for long-term behaviour change; transport policies cut car use but can be costly or unpopular.",
+ "Battery storage balances intermittent wind and solar power, but is expensive and needs rare minerals.",
+ "Hydrogen burns to give water vapour. Blue hydrogen: from natural gas, with CCS. Green hydrogen: electrolysis using renewable electricity.",
+ "Heat pumps TRANSFER heat from the ground or air into buildings.",
+ "In evaluations, weigh benefits against limitations and link each strategy to how it reduces energy use."
+];
+
+/* ===== Diagrams (drawn for this activity) ===== */
+const F = {};
+const AR = (x1, y1, x2, y2, cls) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 11; return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path d="M ${(x2 - h * Math.cos(a - .5)).toFixed(1)} ${(y2 - h * Math.sin(a - .5)).toFixed(1)} L ${x2} ${y2} L ${(x2 - h * Math.cos(a + .5)).toFixed(1)} ${(y2 - h * Math.sin(a + .5)).toFixed(1)}"/></g>`; };
+
+F.wall = () => {
+  const wall = (x, filled, title, res) => {
+    let w = `<rect class="brick" x="${x}" y="70" width="46" height="170"/><rect class="${filled ? "fill" : "gapc"}" x="${x + 46}" y="70" width="40" height="170"/><rect class="block" x="${x + 86}" y="70" width="46" height="170"/>`;
+    [105, 155, 205].forEach(y => w += AR(x - 4, y, x - 4 - (filled ? 26 : 62), y, filled ? "heat thin" : "heat thick"));
+    w += `<text class="lbl b" x="${x + 66}" y="40" text-anchor="middle">${title}</text><text class="lbl" x="${x + 66}" y="272" text-anchor="middle">${res}</text>`;
+    w += `<text class="cap" x="${x - 8}" y="62" text-anchor="end">outside</text><text class="cap" x="${x + 140}" y="62">inside</text>`;
+    return w;
+  };
+  return `<figure class="fig"><svg viewBox="0 0 700 290" role="img" aria-label="Two outside walls seen from above, each with an outer brick layer, a cavity and an inner block layer. With a filled cavity, small arrows show little heat escaping to the outside. With an empty cavity, large arrows show much more heat escaping.">
+    ${wall(110, true, "Filled cavity", "less heat lost")}${wall(470, false, "Empty cavity", "more heat lost")}
+  </svg><figcaption>Seen from above, with 21 °C inside and 5 °C outside. Insulation in the cavity traps air and reduces the transfer of heat through the wall.</figcaption></figure>`;
+};
+
+F.glazing = () => `<figure class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="Single glazing: one pane, with a large arrow of heat passing through from inside to outside. Double glazing: two panes with a layer of trapped air between them, and a small arrow of heat passing through.">
+  <rect class="glass" x="170" y="60" width="12" height="140"/>
+  ${AR(290, 130, 70, 130, "heat thick")}
+  <text class="lbl b" x="176" y="30" text-anchor="middle">Single glazing</text><text class="lbl" x="176" y="232" text-anchor="middle">more heat lost</text>
+  <text class="cap" x="20" y="110">outside</text><text class="cap" x="300" y="110" text-anchor="end">inside</text>
+  <rect class="glass" x="500" y="60" width="12" height="140"/><rect class="air" x="512" y="60" width="30" height="140"/><rect class="glass" x="542" y="60" width="12" height="140"/>
+  ${AR(640, 130, 410, 130, "heat thin")}
+  <text class="lbl b" x="527" y="30" text-anchor="middle">Double glazing</text><text class="lbl" x="527" y="232" text-anchor="middle">less heat lost</text>
+  <text class="cap" x="527" y="54" text-anchor="middle">trapped air</text>
+  <text class="cap" x="380" y="110">outside</text><text class="cap" x="680" y="110" text-anchor="end">inside</text>
+</svg><figcaption>The layer of trapped air is a poor conductor, so less heat is transferred through the window.</figcaption></figure>`;
+
+const chain = (parts, cap, cls = "") => `<figure class="fig"><div class="chain ${cls}">${parts.map(([b, s], i) => `${i ? "<i></i>" : ""}<div class="part"><b>${b}</b><span>${s}</span></div>`).join("")}</div><figcaption>${cap}</figcaption></figure>`;
+
+F.storage = () => chain([["Sunny or windy", "more electricity than needed"], ["Battery charges", "spare electricity is stored"], ["Evening, peak demand or power cut", "the battery releases electricity"]], "Batteries balance supply and demand for intermittent renewables.");
+
+F.hydrogen = () => `<figure class="fig"><div class="routes">
+  <div class="route blue"><h4>Blue hydrogen</h4><div class="chain">
+    <div class="part"><b>Natural gas + steam</b></div><i></i><div class="part"><b>Steam methane reforming</b></div><i></i><div class="part"><b>Hydrogen + CO₂</b><span>CO₂ captured and stored (CCS)</span></div></div></div>
+  <div class="route green"><h4>Green hydrogen</h4><div class="chain">
+    <div class="part"><b>Water + renewable electricity</b><span>solar, wind or hydro</span></div><i></i><div class="part"><b>Electrolysis</b></div><i></i><div class="part"><b>Hydrogen + oxygen</b><span>no carbon emissions</span></div></div></div>
+</div><figcaption>Two ways of making hydrogen fuel. Burning hydrogen gives only water vapour.</figcaption></figure>`;
+
+F.gshp = () => `<figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="A house above ground. Underground, a loop of pipe runs through the soil. Arrows show heat moving from the ground into the pipe. Cold liquid goes down into the ground and warmer liquid returns to the heat pump inside the house.">
+  <rect class="soil" x="0" y="150" width="640" height="180"/>
+  <path class="house" d="M 60 150 L 60 80 L 130 30 L 200 80 L 200 150 Z"/><rect class="pumpbox" x="150" y="112" width="34" height="30" rx="4"/><text class="cap" x="167" y="105" text-anchor="middle">PUMP</text>
+  <path class="pipe cold" d="M 160 142 L 160 200 L 560 200"/><path class="pipe warm" d="M 560 200 Q 600 200 600 240 Q 600 280 560 280 L 175 280 L 175 142"/>
+  ${[260, 340, 420, 500].map(x => AR(x, 262, x, 214, "heat thin")).join("")}
+  <text class="lbl" x="230" y="190">cold liquid goes out</text><text class="lbl" x="250" y="314">warmer liquid returns</text>
+  <text class="lbl b" x="630" y="118" text-anchor="end">heat absorbed from the ground</text>
+  <text class="cap" x="20" y="172">UNDERGROUND</text>
+</svg><figcaption>Ground source heat pump: the liquid in the pipes absorbs heat from the ground, and the pump transfers it into the building.</figcaption></figure>`;
+
+F.ashp = () => chain([["Fan", "draws in outside air"], ["Refrigerant", "absorbs heat from the air"], ["Compressor", "squeezes the refrigerant, raising its temperature"], ["Indoors", "heat transferred to radiators, underfloor heating or hot water"]], "Air source heat pump: the stages in order.");
+
+F.compare = () => `<figure class="fig"><div class="tblwrap"><table class="st">
+  <thead><tr><th>Strategy</th><th>Main benefit</th><th>Main limitation</th></tr></thead><tbody>
+  <tr><td>Reducing consumption</td><td>Cheap; lower bills and emissions</td><td>Relies on behaviour change</td></tr>
+  <tr><td>Insulation</td><td>Long-term savings on heating and cooling</td><td>High upfront cost; disruptive</td></tr>
+  <tr><td>Efficient devices and vehicles</td><td>Less fuel and electricity used</td><td>Expensive; EV charging points</td></tr>
+  <tr><td>Exploiting existing resources</td><td>Energy security; less waste</td><td>More emissions if fossil fuels; costly</td></tr>
+  <tr><td>Education</td><td>Cheap; reaches many people</td><td>Not everyone changes</td></tr>
+  <tr><td>Transport policies</td><td>Less car use and fuel</td><td>Investment needed; can be unpopular</td></tr>
+  <tr><td>Battery storage</td><td>Makes wind and solar reliable</td><td>Expensive; rare minerals; battery waste</td></tr>
+  <tr><td>New resources (hydrogen, heat pumps)</td><td>Future energy security; cleaner technology</td><td>Large investment; not yet widely available</td></tr>
+  </tbody></table></div><figcaption>Benefits and limitations at a glance.</figcaption></figure>`;
+
+/* ===== Walk-through engine ===== */
+const KEY = "igcse-em-energy-conservation-walkthrough-v1";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LET = "ABCD";
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ALL = SECTIONS.flatMap((s, si) => s.checks.map((c, ci) => ({ c, si, ci, id: s.id + "-" + ci })));
+
+let P = { cur: 0, res: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+/* Balanced answer positions: each position used equally, never 3 times running (per option count). */
+const bags = {}, hist = {};
+function deal(n) {
+  const bag = bags[n] || (bags[n] = []), h = hist[n] || (hist[n] = []);
+  const ok = t => !(h.length >= 2 && h[h.length - 1] === t && h[h.length - 2] === t);
+  let k = -1;
+  for (let tries = 0; tries < 3 && k < 0; tries++) { for (let j = bag.length - 1; j >= 0; j--) if (ok(bag[j])) { k = j; break; } if (k < 0) bag.unshift(...shuffle([...Array(n).keys()])); }
+  const t = k >= 0 ? bag.splice(k, 1)[0] : 0; h.push(t); return t;
+}
+const orderAt = (n, t) => { const rest = shuffle([...Array(n).keys()].slice(1)); rest.splice(t, 0, 0); return rest; };
+const order = n => orderAt(n, deal(n));
+
+const done = si => SECTIONS[si].checks.every((_, ci) => P.res[SECTIONS[si].id + "-" + ci]);
+const unlocked = si => si === 0 || done(si - 1);
+let R = null;
+
+function renderChips() {
+  $("#chips").innerHTML = SECTIONS.map((s, i) => `<button type="button" data-i="${i}" ${unlocked(i) ? "" : "disabled"} ${i === P.cur && P.cur < SECTIONS.length ? 'aria-current="step"' : ""} class="${done(i) ? "done" : ""}"><span class="n">${done(i) ? "✓" : i + 1}</span>${esc(s.title)}</button>`).join("")
+    + `<button type="button" data-i="${SECTIONS.length}" ${done(SECTIONS.length - 1) ? "" : "disabled"} ${P.cur === SECTIONS.length ? 'aria-current="step"' : ""}><span class="n">★</span>Summary</button>`;
+  $("#chips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { P.cur = +b.dataset.i; save(); render(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }));
+  const n = Object.keys(P.res).length;
+  $("#prog").style.width = (n / ALL.length * 100).toFixed(1) + "%";
+  $("#progtxt").textContent = `${n} of ${ALL.length} checks complete`;
+}
+
+function render() {
+  renderChips();
+  if (P.cur >= SECTIONS.length) return renderEnd();
+  const s = SECTIONS[P.cur];
+  const teach = s.teach.replace(/\{\{FIG:(\w+)\}\}/g, (_, k) => F[k]());
+  $("#main").innerHTML = `<section class="card"><div class="eyebrow">Section ${P.cur + 1} of ${SECTIONS.length}</div><h2>${esc(s.title)}</h2><div class="notes">${teach}</div></section>
+    <section class="card check" id="checkcard"></section>`;
+  const next = s.checks.findIndex((_, ci) => !P.res[s.id + "-" + ci]);
+  if (next < 0) sectionDone(); else startCheck(next);
+}
+
+function startCheck(ci) {
+  const c = SECTIONS[P.cur].checks[ci];
+  R = { ci, c, phase: "main", bi: 0, ord: order(c.o.length), bord: null };
+  drawQ();
+}
+const curQ = () => R.phase === "back" ? R.c.b[R.bi] : R.c;
+const curOrd = () => R.phase === "back" ? R.bord : R.ord;
+
+function drawQ() {
+  const s = SECTIONS[P.cur], c = R.c, q = curQ(), ord = curOrd();
+  let label, cls = "";
+  if (R.phase === "main") label = `Check ${R.ci + 1} of ${s.checks.length}`;
+  else if (R.phase === "back") { label = `Back-up question ${R.bi + 1} of ${c.b.length}`; cls = "backup"; }
+  else { label = `Second try · Check ${R.ci + 1}`; cls = "retry"; }
+  const trail = R.phase === "main" ? "" : `<div class="trail"><b class="done">Check</b>${c.b.map((_, k) => `<i>→</i><b class="${R.phase === "back" && R.bi === k ? "on" : (R.phase === "retry" || R.bi > k ? "done" : "")}">Back-up ${k + 1}</b>`).join("")}<i>→</i><b class="${R.phase === "retry" ? "on" : ""}">Second try</b></div>`;
+  $("#checkcard").innerHTML = `<div class="qhead"><span class="stage ${cls}">${label}</span></div>${trail}
+    <p class="stem">${esc(q.q)}</p>
+    <div class="opts" id="opts">${ord.map((oi, p) => `<button type="button" class="opt" data-oi="${oi}" id="opt-${p}"><span class="k">${LET[p]}</span><span>${esc(q.o[oi])}</span><span class="mark"></span></button>`).join("")}</div>
+    <div class="log" id="log" aria-live="polite"></div><div class="actions" id="actions"></div>`;
+  $("#opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(+b.dataset.oi)));
+}
+const letter = oi => LET[curOrd().indexOf(oi)];
+function lock(chosen, correct, reveal) {
+  $("#opts").querySelectorAll(".opt").forEach(b => { const oi = +b.dataset.oi; b.disabled = true;
+    if (oi === chosen && chosen === correct) { b.classList.add("right"); b.querySelector(".mark").textContent = "Correct"; }
+    else if (oi === chosen) { b.classList.add("wrong"); b.querySelector(".mark").textContent = "Your answer"; }
+    else if (oi === correct && reveal) { b.classList.add("right"); b.querySelector(".mark").textContent = "Answer"; }
+    else b.classList.add("dim"); });
+}
+function msg(kind, title, text) { const d = document.createElement("div"); d.className = "msg " + kind; d.innerHTML = `<h3>${esc(title)}</h3><p>${esc(text)}</p>`; $("#log").appendChild(d); }
+function actions(list) { const a = $("#actions"); a.innerHTML = ""; list.forEach((it, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (it.ghost ? " ghost" : ""); b.textContent = it.label; b.addEventListener("click", it.go); a.appendChild(b); if (k === 0) setTimeout(() => { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); }, 0); }); }
+const focusFirst = () => { const b = $("#opt-0"); if (b) b.focus({ preventScroll: true }); };
+
+function choose(oi) {
+  const c = R.c, q = curQ();
+  if (R.phase === "back") {
+    const ok = oi === q.a; lock(oi, q.a, true);
+    msg(ok ? "good" : "bad", ok ? "Correct" : `The answer is ${letter(q.a)}`, q.x);
+    const last = R.bi === c.b.length - 1;
+    actions([{ label: last ? "Try the check again" : "Next back-up question", go: () => {
+      if (last) { R.phase = "retry"; const was = R.ord.indexOf(c.a), n = c.o.length; R.ord = orderAt(n, shuffle([...Array(n).keys()].filter(p => p !== was))[0]); drawQ(); msg("hint", "Second try", "The options are in a new order, so read them carefully."); }
+      else { R.bi++; R.bord = order(c.b[R.bi].o.length); drawQ(); }
+      focusFirst(); } }]);
+    return;
+  }
+  const ok = oi === c.a;
+  if (R.phase === "main") {
+    lock(oi, c.a, false);
+    if (ok) { msg("good", "Correct", c.x); return record("first"); }
+    msg("bad", `Not quite: ${letter(oi)} isn't right`, c.w[oi] || "That isn't the right answer.");
+    msg("hint", "Let's check the basics", `Answer ${c.b.length} short back-up questions, then try this check again. You can re-read the notes above first.`);
+    actions([{ label: "Start the back-up questions", go: () => { R.phase = "back"; R.bi = 0; R.bord = order(c.b[0].o.length); drawQ(); focusFirst(); } }]);
+    return;
+  }
+  lock(oi, c.a, true);
+  if (ok) { msg("good", "Got it on the second try", c.x); record("help"); }
+  else { msg("bad", `Not this time. The answer is ${letter(c.a)}`, (c.w[oi] ? c.w[oi] + " " : "") + c.x); record("miss"); }
+}
+function record(result) {
+  const s = SECTIONS[P.cur]; P.res[s.id + "-" + R.ci] = result; save(); renderChips();
+  const next = s.checks.findIndex((_, ci) => !P.res[s.id + "-" + ci]);
+  if (next >= 0) actions([{ label: "Next check", go: () => { startCheck(next); focusFirst(); } }]);
+  else actions([{ label: P.cur === SECTIONS.length - 1 ? "See your summary" : "Next section", go: () => { P.cur++; save(); render(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); } }]);
+}
+function sectionDone() {
+  const s = SECTIONS[P.cur];
+  $("#checkcard").innerHTML = `<div class="qhead"><span class="stage">Section complete</span></div><p>You have finished the checks for this section.</p><div class="actions" id="actions"></div>`;
+  actions([{ label: P.cur === SECTIONS.length - 1 ? "See your summary" : "Next section", go: () => { P.cur++; save(); render(); window.scrollTo({ top: 0 }); } }]);
+}
+
+function renderEnd() {
+  const c = { first: 0, help: 0, miss: 0 }; ALL.forEach(a => { const r = P.res[a.id]; if (r) c[r]++; });
+  const pts = c.first + c.help * 0.5, fmt = v => (v % 1 ? Math.floor(v) + "½" : String(v));
+  const weak = SECTIONS.filter((s, si) => s.checks.some((_, ci) => P.res[s.id + "-" + ci] && P.res[s.id + "-" + ci] !== "first"));
+  $("#main").innerHTML = `<section class="card"><div class="eyebrow">Summary</div>
+    <div class="big">${fmt(pts)}<small> / ${ALL.length}</small></div>
+    <p>${c.first} right first time · ${c.help} right after the back-up questions · ${c.miss} to revisit</p>
+    ${weak.length ? `<h3>Sections to look at again</h3><ul class="weak">${weak.map(s => `<li>${esc(s.title)}</li>`).join("")}</ul>` : `<p class="msg good"><b>Every check right first time.</b></p>`}
+    <h3>Key points</h3><ol class="keys">${SUMMARY.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    <p class="note">Take a screenshot of this box to show your teacher.</p>
+    <div class="actions"><button type="button" class="btn ghost" id="restart">Start again</button><span class="note" id="confirm"></span></div></section>`;
+  let armed = false;
+  $("#restart").addEventListener("click", () => { if (!armed) { armed = true; $("#confirm").textContent = "This clears your progress. Click again to confirm."; return; } P = { cur: 0, res: {} }; save(); render(); window.scrollTo({ top: 0 }); });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !$("#opts")) return;
+  const i = "ABCD".indexOf(e.key.toUpperCase()); const j = i >= 0 ? i : "1234".indexOf(e.key);
+  if (j >= 0 && e.key.length === 1) { const b = $("#opt-" + j); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});
+render();
+
+</script>
+</body>
+</html>
